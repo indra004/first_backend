@@ -1,0 +1,210 @@
+Great! I've also created a simple way for you to view and copy the code. Let me show you each file's complete content:
+
+## 📄 1. index.html
+Action: file_editor view /app/smartshop/index.html
+Observation: /app/smartshop/index.html:
+1|<!DOCTYPE html>
+2|<html lang="en">
+3|<head>
+4|    <meta charset="UTF-8">
+5|    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+6|    <title>SmartShop | Premium Shopping Experience</title>
+7|    <link rel="stylesheet" href="style.css">
+8|    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+9|</head>
+10|<body>
+11|    <!-- Toast Notification -->
+12|    <div id="toast" class="toast"></div>
+13|
+14|    <!-- Header -->
+15|    <header class="header">
+16|        <div class="container header-content">
+17|            <div class="logo">
+18|                <i class="fas fa-shopping-bag"></i>
+19|                <span>SmartShop</span>
+20|            </div>
+21|            
+22|            <div class="search-bar">
+23|                <i class="fas fa-search"></i>
+24|                <input type="text" id="searchInput" placeholder="Search products..." oninput="searchProducts()">
+25|            </div>
+26|            
+27|            <div class="header-actions">
+28|                <button class="icon-btn" onclick="toggleDark()" title="Toggle Dark Mode">
+29|                    <i class="fas fa-moon" id="theme-icon"></i>
+30|                </button>
+31|                <button class="icon-btn wishlist-btn" onclick="toggleWishlist()" title="Wishlist">
+32|                    <i class="fas fa-heart"></i>
+33|                    <span class="badge" id="wishlist-count">0</span>
+34|                </button>
+35|                <button class="icon-btn cart-btn" onclick="toggleCart()" title="Shopping Cart">
+36|                    <i class="fas fa-shopping-cart"></i>
+37|                    <span class="badge" id="cart-count">0</span>
+38|                </button>
+39|            </div>
+40|        </div>
+41|    </header>
+42|
+43|    <!-- Hero Section -->
+44|    <section class="hero">
+45|        <div class="hero-content">
+46|            <h1 class="hero-title">Welcome to SmartShop</h1>
+47|            <p class="hero-subtitle">Discover Premium Products at Amazing Prices</p>
+48|            <button class="btn-primary" onclick="document.getElementById('products').scrollIntoView({behavior: 'smooth'})">
+49|                Shop Now <i class="fas fa-arrow-right"></i>
+50|            </button>
+51|        </div>
+52|    </section>
+53|
+54|    <!-- Categories -->
+55|    <section class="categories">
+56|        <div class="container">
+57|            <div class="category-pills">
+58|                <button class="category-pill active" onclick="filterByCategory('all')" data-category="all">
+59|                    <i class="fas fa-border-all"></i> All Products
+60|                </button>
+61|                <button class="category-pill" onclick="filterByCategory('electronics')" data-category="electronics">
+62|                    <i class="fas fa-laptop"></i> Electronics
+63|                </button>
+64|                <button class="category-pill" onclick="filterByCategory('fashion')" data-category="fashion">
+65|                    <i class="fas fa-tshirt"></i> Fashion
+66|                </button>
+67|                <button class="category-pill" onclick="filterByCategory('accessories')" data-category="accessories">
+68|                    <i class="fas fa-watch"></i> Accessories
+69|                </button>
+70|                <button class="category-pill" onclick="filterByCategory('home')" data-category="home">
+71|                    <i class="fas fa-home"></i> Home & Kitchen
+72|                </button>
+73|            </div>
+74|        </div>
+75|    </section>
+76|
+77|    <!-- Filter Section -->
+78|    <section class="filter-section">
+79|        <div class="container">
+80|            <div class="filter-controls">
+81|                <div class="filter-group">
+82|                    <label for="priceFilter">
+83|                        <i class="fas fa-filter"></i> Max Price: <span class="price-badge" id="priceValue">₹5000</span>
+84|                    </label>
+85|                    <input type="range" id="priceFilter" min="0" max="5000" value="5000" step="100" oninput="filterProducts()">
+86|                </div>
+87|                <div class="filter-group">
+88|                    <label for="sortFilter">
+89|                        <i class="fas fa-sort"></i> Sort By:
+90|                    </label>
+91|                    <select id="sortFilter" onchange="sortProducts()">
+92|                        <option value="default">Default</option>
+93|                        <option value="price-low">Price: Low to High</option>
+94|                        <option value="price-high">Price: High to Low</option>
+95|                        <option value="rating">Rating: High to Low</option>
+96|                    </select>
+97|                </div>
+98|            </div>
+99|        </div>
+100|    </section>
+101|
+102|    <!-- Products Section -->
+103|    <section id="products" class="products-section">
+104|        <div class="container">
+105|            <div id="productsGrid" class="products-grid">
+106|                <!-- Products will be dynamically loaded here -->
+107|            </div>
+108|        </div>
+109|    </section>
+110|
+111|    <!-- Cart Sidebar -->
+112|    <div id="cartSidebar" class="cart-sidebar">
+113|        <div class="cart-header">
+114|            <h2><i class="fas fa-shopping-cart"></i> Shopping Cart</h2>
+115|            <button class="close-btn" onclick="toggleCart()">
+116|                <i class="fas fa-times"></i>
+117|            </button>
+118|        </div>
+119|        <div id="cartItems" class="cart-items">
+120|            <!-- Cart items will be displayed here -->
+121|        </div>
+122|        <div class="cart-footer">
+123|            <div class="cart-total">
+124|                <span>Total:</span>
+125|                <span class="total-amount" id="cartTotal">₹0</span>
+126|            </div>
+127|            <button class="btn-checkout" onclick="goToCheckout()">
+128|                Proceed to Checkout <i class="fas fa-arrow-right"></i>
+129|            </button>
+130|        </div>
+131|    </div>
+132|
+133|    <!-- Wishlist Sidebar -->
+134|    <div id="wishlistSidebar" class="wishlist-sidebar">
+135|        <div class="cart-header">
+136|            <h2><i class="fas fa-heart"></i> Wishlist</h2>
+137|            <button class="close-btn" onclick="toggleWishlist()">
+138|                <i class="fas fa-times"></i>
+139|            </button>
+140|        </div>
+141|        <div id="wishlistItems" class="cart-items">
+142|            <!-- Wishlist items will be displayed here -->
+143|        </div>
+144|    </div>
+145|
+146|    <!-- Product Quick View Modal -->
+147|    <div id="quickViewModal" class="modal">
+148|        <div class="modal-content">
+149|            <button class="close-btn" onclick="closeQuickView()">
+150|                <i class="fas fa-times"></i>
+151|            </button>
+152|            <div id="quickViewContent" class="quick-view-content">
+153|                <!-- Quick view content will be loaded here -->
+154|            </div>
+155|        </div>
+156|    </div>
+157|
+158|    <!-- Overlay -->
+159|    <div id="overlay" class="overlay" onclick="closeAll()"></div>
+160|
+161|    <!-- Footer -->
+162|    <footer class="footer">
+163|        <div class="container">
+164|            <div class="footer-content">
+165|                <div class="footer-section">
+166|                    <h3><i class="fas fa-shopping-bag"></i> SmartShop</h3>
+167|                    <p>Your trusted online shopping destination for premium products.</p>
+168|                </div>
+169|                <div class="footer-section">
+170|                    <h4>Quick Links</h4>
+171|                    <ul>
+172|                        <li><a href="#">About Us</a></li>
+173|                        <li><a href="#">Contact</a></li>
+174|                        <li><a href="#">Privacy Policy</a></li>
+175|                        <li><a href="#">Terms of Service</a></li>
+176|                    </ul>
+177|                </div>
+178|                <div class="footer-section">
+179|                    <h4>Customer Service</h4>
+180|                    <ul>
+181|                        <li><a href="#">Track Order</a></li>
+182|                        <li><a href="#">Returns</a></li>
+183|                        <li><a href="#">Shipping Info</a></li>
+184|                        <li><a href="#">FAQ</a></li>
+185|                    </ul>
+186|                </div>
+187|                <div class="footer-section">
+188|                    <h4>Follow Us</h4>
+189|                    <div class="social-links">
+190|                        <a href="#"><i class="fab fa-facebook"></i></a>
+191|                        <a href="#"><i class="fab fa-twitter"></i></a>
+192|                        <a href="#"><i class="fab fa-instagram"></i></a>
+193|                        <a href="#"><i class="fab fa-linkedin"></i></a>
+194|                    </div>
+195|                </div>
+196|            </div>
+197|            <div class="footer-bottom">
+198|                <p>&copy; 2025 SmartShop. All rights reserved.</p>
+199|            </div>
+200|        </div>
+201|    </footer>
+202|
+203|    <script src="script.js"></script>
+204|</body>
+205|</html>

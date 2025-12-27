@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | SmartShop</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="toast" class="toast"></div>
+
+<section class="checkout-section">
+    <div class="container checkout-grid">
+
+        <div class="checkout-form">
+            <h2>Shipping Details</h2>
+            <input placeholder="Full Name">
+            <input placeholder="Email">
+            <input placeholder="Phone">
+            <textarea placeholder="Address"></textarea>
+        </div>
+
+        <!-- Payment Section -->
+<div class="payment-section">
+    <h3>Payment Method</h3>
+
+    <label class="payment-option">
+        <input type="radio" name="payment" value="card" checked>
+        Credit / Debit Card
+    </label>
+
+    <label class="payment-option">
+        <input type="radio" name="payment" value="upi">
+        UPI / Google Pay / PhonePe
+    </label>
+
+    <label class="payment-option">
+        <input type="radio" name="payment" value="cod">
+        Cash on Delivery
+    </label>
+</div>
+
+<!-- Terms & Conditions -->
+<div class="terms">
+    <label>
+        <input type="checkbox" id="termsCheck">
+        I agree to the <a href="#" onclick="showTerms()">Terms & Conditions</a>
+    </label>
+</div>
+
+<button class="btn-checkout" onclick="placeOrder()">
+    Place Order
+</button>
+
+
+    </div>
+</section>
+<div id="termsModal" class="modal">
+    <div class="modal-content">
+        <h2>Terms & Conditions</h2>
+        <p>
+            By placing this order, you agree that all product prices, delivery
+            times, and availability are subject to change. Returns are accepted
+            within 7 days of delivery. Payment-related issues are governed by
+            applicable laws.
+        </p>
+        <button class="btn-primary" onclick="closeTerms()">Close</button>
+    </div>
+</div>
+
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,222 @@
+Perfect! Let me show you all the files. I'll display each one completely:
+
+## 📄 2. checkout.html
+Action: file_editor view /app/smartshop/checkout.html
+Observation: /app/smartshop/checkout.html:
+1|<!DOCTYPE html>
+2|<html lang="en">
+3|<head>
+4|    <meta charset="UTF-8">
+5|    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+6|    <title>Checkout | SmartShop</title>
+7|    <link rel="stylesheet" href="style.css">
+8|    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+9|</head>
+10|<body>
+11|    <!-- Toast Notification -->
+12|    <div id="toast" class="toast"></div>
+13|
+14|    <!-- Header -->
+15|    <header class="header">
+16|        <div class="container header-content">
+17|            <div class="logo">
+18|                <a href="index.html" style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 10px;">
+19|                    <i class="fas fa-shopping-bag"></i>
+20|                    <span>SmartShop</span>
+21|                </a>
+22|            </div>
+23|            
+24|            <div class="checkout-steps">
+25|                <div class="step active">
+26|                    <i class="fas fa-shopping-cart"></i>
+27|                    <span>Cart</span>
+28|                </div>
+29|                <div class="step-line"></div>
+30|                <div class="step active">
+31|                    <i class="fas fa-credit-card"></i>
+32|                    <span>Payment</span>
+33|                </div>
+34|                <div class="step-line"></div>
+35|                <div class="step">
+36|                    <i class="fas fa-check-circle"></i>
+37|                    <span>Complete</span>
+38|                </div>
+39|            </div>
+40|            
+41|            <a href="index.html" class="back-link">
+42|                <i class="fas fa-arrow-left"></i> Continue Shopping
+43|            </a>
+44|        </div>
+45|    </header>
+46|
+47|    <!-- Checkout Section -->
+48|    <section class="checkout-section">
+49|        <div class="container">
+50|            <div class="checkout-grid">
+51|                <!-- Checkout Form -->
+52|                <div class="checkout-form">
+53|                    <h2><i class="fas fa-user"></i> Shipping Information</h2>
+54|                    <form id="checkoutForm">
+55|                        <div class="form-row">
+56|                            <div class="form-group">
+57|                                <label for="firstName">
+58|                                    <i class="fas fa-user"></i> First Name *
+59|                                </label>
+60|                                <input type="text" id="firstName" required placeholder="Enter first name">
+61|                            </div>
+62|                            <div class="form-group">
+63|                                <label for="lastName">
+64|                                    <i class="fas fa-user"></i> Last Name *
+65|                                </label>
+66|                                <input type="text" id="lastName" required placeholder="Enter last name">
+67|                            </div>
+68|                        </div>
+69|                        
+70|                        <div class="form-group">
+71|                            <label for="email">
+72|                                <i class="fas fa-envelope"></i> Email *
+73|                            </label>
+74|                            <input type="email" id="email" required placeholder="your@email.com">
+75|                        </div>
+76|                        
+77|                        <div class="form-group">
+78|                            <label for="phone">
+79|                                <i class="fas fa-phone"></i> Phone Number *
+80|                            </label>
+81|                            <input type="tel" id="phone" required placeholder="+91 XXXXX XXXXX">
+82|                        </div>
+83|                        
+84|                        <div class="form-group">
+85|                            <label for="address">
+86|                                <i class="fas fa-map-marker-alt"></i> Address *
+87|                            </label>
+88|                            <textarea id="address" required rows="3" placeholder="Street address, apartment, suite, etc."></textarea>
+89|                        </div>
+90|                        
+91|                        <div class="form-row">
+92|                            <div class="form-group">
+93|                                <label for="city">
+94|                                    <i class="fas fa-city"></i> City *
+95|                                </label>
+96|                                <input type="text" id="city" required placeholder="City">
+97|                            </div>
+98|                            <div class="form-group">
+99|                                <label for="state">
+100|                                    <i class="fas fa-map"></i> State *
+101|                                </label>
+102|                                <input type="text" id="state" required placeholder="State">
+103|                            </div>
+104|                            <div class="form-group">
+105|                                <label for="pincode">
+106|                                    <i class="fas fa-map-pin"></i> Pincode *
+107|                                </label>
+108|                                <input type="text" id="pincode" required placeholder="XXXXXX">
+109|                            </div>
+110|                        </div>
+111|                    </form>
+112|
+113|                    <div class="payment-section">
+114|                        <h2><i class="fas fa-credit-card"></i> Payment Method</h2>
+115|                        <div class="payment-methods">
+116|                            <div class="payment-method" onclick="selectPayment('card')">
+117|                                <input type="radio" name="payment" id="card" value="card" checked>
+118|                                <label for="card">
+119|                                    <i class="fas fa-credit-card"></i>
+120|                                    <span>Credit / Debit Card</span>
+121|                                </label>
+122|                            </div>
+123|                            <div class="payment-method" onclick="selectPayment('upi')">
+124|                                <input type="radio" name="payment" id="upi" value="upi">
+125|                                <label for="upi">
+126|                                    <i class="fas fa-mobile-alt"></i>
+127|                                    <span>UPI</span>
+128|                                </label>
+129|                            </div>
+130|                            <div class="payment-method" onclick="selectPayment('cod')">
+131|                                <input type="radio" name="payment" id="cod" value="cod">
+132|                                <label for="cod">
+133|                                    <i class="fas fa-money-bill-wave"></i>
+134|                                    <span>Cash on Delivery</span>
+135|                                </label>
+136|                            </div>
+137|                            <div class="payment-method" onclick="selectPayment('wallet')">
+138|                                <input type="radio" name="payment" id="wallet" value="wallet">
+139|                                <label for="wallet">
+140|                                    <i class="fas fa-wallet"></i>
+141|                                    <span>Digital Wallet</span>
+142|                                </label>
+143|                            </div>
+144|                        </div>
+145|                    </div>
+146|                </div>
+147|
+148|                <!-- Order Summary -->
+149|                <div class="order-summary">
+150|                    <h2><i class="fas fa-receipt"></i> Order Summary</h2>
+151|                    
+152|                    <div id="orderItems" class="order-items">
+153|                        <!-- Order items will be loaded here -->
+154|                    </div>
+155|                    
+156|                    <div class="promo-code">
+157|                        <input type="text" placeholder="Enter promo code" id="promoCode">
+158|                        <button onclick="applyPromo()">Apply</button>
+159|                    </div>
+160|                    
+161|                    <div class="order-totals">
+162|                        <div class="total-row">
+163|                            <span>Subtotal:</span>
+164|                            <span id="subtotal">₹0</span>
+165|                        </div>
+166|                        <div class="total-row">
+167|                            <span>Shipping:</span>
+168|                            <span id="shipping">₹0</span>
+169|                        </div>
+170|                        <div class="total-row discount-row" id="discountRow" style="display: none;">
+171|                            <span>Discount:</span>
+172|                            <span id="discount" class="discount-amount">-₹0</span>
+173|                        </div>
+174|                        <div class="total-row tax-row">
+175|                            <span>Tax (18%):</span>
+176|                            <span id="tax">₹0</span>
+177|                        </div>
+178|                        <div class="total-row grand-total">
+179|                            <span>Total:</span>
+180|                            <span id="grandTotal">₹0</span>
+181|                        </div>
+182|                    </div>
+183|                    
+184|                    <button class="btn-place-order" onclick="placeOrder()">
+185|                        <i class="fas fa-check-circle"></i> Place Order
+186|                    </button>
+187|                    
+188|                    <div class="secure-checkout">
+189|                        <i class="fas fa-lock"></i> Secure Checkout
+190|                    </div>
+191|                </div>
+192|            </div>
+193|        </div>
+194|    </section>
+195|
+196|    <!-- Order Success Modal -->
+197|    <div id="successModal" class="modal">
+198|        <div class="modal-content success-modal">
+199|            <div class="success-icon">
+200|                <i class="fas fa-check-circle"></i>
+201|            </div>
+202|            <h2>Order Placed Successfully!</h2>
+203|            <p>Thank you for shopping with SmartShop.</p>
+204|            <p class="order-id">Order ID: <span id="orderId"></span></p>
+205|            <p>We'll send you an email with order details and tracking information.</p>
+206|            <button class="btn-primary" onclick="window.location.href='index.html'">
+207|                Continue Shopping
+208|            </button>
+209|        </div>
+210|    </div>
+211|
+212|    <!-- Overlay -->
+213|    <div id="overlay" class="overlay"></div>
+214|
+215|    <script src="script.js"></script>
+216|</body>
+217|</html>

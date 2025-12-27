@@ -1,0 +1,410 @@
+## 📄 4. style.css (Part 1 of 2)
+Action: file_editor view /app/smartshop/style.css
+Observation: /app/smartshop/style.css:
+1|/* ===== CSS RESET & BASE STYLES ===== */
+2|* {
+3|    margin: 0;
+4|    padding: 0;
+5|    box-sizing: border-box;
+6|}
+7|
+8|:root {
+9|    /* Light Theme Colors */
+10|    --primary-color: #6366f1;
+11|    --primary-dark: #4f46e5;
+12|    --secondary-color: #8b5cf6;
+13|    --accent-color: #ec4899;
+14|    --success-color: #10b981;
+15|    --warning-color: #f59e0b;
+16|    --error-color: #ef4444;
+17|    
+18|    --bg-color: #f8fafc;
+19|    --surface-color: #ffffff;
+20|    --card-bg: #ffffff;
+21|    --text-primary: #1e293b;
+22|    --text-secondary: #64748b;
+23|    --border-color: #e2e8f0;
+24|    
+25|    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+26|    --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.07);
+27|    --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+28|    --shadow-xl: 0 20px 25px rgba(0, 0, 0, 0.15);
+29|    
+30|    --gradient-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+31|    --gradient-secondary: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+32|    --gradient-hero: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+33|}
+34|
+35|/* Dark Theme */
+36|body.dark {
+37|    --bg-color: #0f172a;
+38|    --surface-color: #1e293b;
+39|    --card-bg: #1e293b;
+40|    --text-primary: #f1f5f9;
+41|    --text-secondary: #94a3b8;
+42|    --border-color: #334155;
+43|}
+44|
+45|body {
+46|    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+47|    background: var(--bg-color);
+48|    color: var(--text-primary);
+49|    line-height: 1.6;
+50|    transition: background 0.3s ease, color 0.3s ease;
+51|}
+52|
+53|.container {
+54|    max-width: 1400px;
+55|    margin: 0 auto;
+56|    padding: 0 20px;
+57|}
+58|
+59|/* ===== HEADER ===== */
+60|.header {
+61|    background: var(--surface-color);
+62|    box-shadow: var(--shadow-md);
+63|    position: sticky;
+64|    top: 0;
+65|    z-index: 100;
+66|    transition: all 0.3s ease;
+67|}
+68|
+69|.header-content {
+70|    display: flex;
+71|    align-items: center;
+72|    justify-content: space-between;
+73|    padding: 1rem 0;
+74|    gap: 2rem;
+75|}
+76|
+77|.logo {
+78|    display: flex;
+79|    align-items: center;
+80|    gap: 0.5rem;
+81|    font-size: 1.5rem;
+82|    font-weight: bold;
+83|    background: var(--gradient-primary);
+84|    -webkit-background-clip: text;
+85|    -webkit-text-fill-color: transparent;
+86|    background-clip: text;
+87|}
+88|
+89|.logo i {
+90|    font-size: 2rem;
+91|    background: var(--gradient-primary);
+92|    -webkit-background-clip: text;
+93|    -webkit-text-fill-color: transparent;
+94|}
+95|
+96|.search-bar {
+97|    flex: 1;
+98|    max-width: 500px;
+99|    position: relative;
+100|}
+101|
+102|.search-bar i {
+103|    position: absolute;
+104|    left: 1rem;
+105|    top: 50%;
+106|    transform: translateY(-50%);
+107|    color: var(--text-secondary);
+108|}
+109|
+110|.search-bar input {
+111|    width: 100%;
+112|    padding: 0.75rem 1rem 0.75rem 3rem;
+113|    border: 2px solid var(--border-color);
+114|    border-radius: 50px;
+115|    background: var(--bg-color);
+116|    color: var(--text-primary);
+117|    font-size: 1rem;
+118|    transition: all 0.3s ease;
+119|}
+120|
+121|.search-bar input:focus {
+122|    outline: none;
+123|    border-color: var(--primary-color);
+124|    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+125|}
+126|
+127|.header-actions {
+128|    display: flex;
+129|    gap: 1rem;
+130|    align-items: center;
+131|}
+132|
+133|.icon-btn {
+134|    position: relative;
+135|    background: var(--bg-color);
+136|    border: none;
+137|    width: 45px;
+138|    height: 45px;
+139|    border-radius: 50%;
+140|    display: flex;
+141|    align-items: center;
+142|    justify-content: center;
+143|    cursor: pointer;
+144|    transition: all 0.3s ease;
+145|    color: var(--text-primary);
+146|}
+147|
+148|.icon-btn:hover {
+149|    background: var(--primary-color);
+150|    color: white;
+151|    transform: translateY(-2px);
+152|}
+153|
+154|.badge {
+155|    position: absolute;
+156|    top: -5px;
+157|    right: -5px;
+158|    background: var(--error-color);
+159|    color: white;
+160|    width: 22px;
+161|    height: 22px;
+162|    border-radius: 50%;
+163|    display: none;
+164|    align-items: center;
+165|    justify-content: center;
+166|    font-size: 0.75rem;
+167|    font-weight: bold;
+168|    animation: badge-pop 0.3s ease;
+169|}
+170|
+171|@keyframes badge-pop {
+172|    0% { transform: scale(0); }
+173|    50% { transform: scale(1.2); }
+174|    100% { transform: scale(1); }
+175|}
+176|
+177|/* ===== HERO SECTION ===== */
+178|.hero {
+179|    background: var(--gradient-hero);
+180|    padding: 5rem 2rem;
+181|    text-align: center;
+182|    position: relative;
+183|    overflow: hidden;
+184|}
+185|
+186|.hero::before {
+187|    content: '';
+188|    position: absolute;
+189|    top: 0;
+190|    left: 0;
+191|    right: 0;
+192|    bottom: 0;
+193|    background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+194|    opacity: 0.3;
+195|}
+196|
+197|.hero-content {
+198|    position: relative;
+199|    z-index: 1;
+200|}
+201|
+202|.hero-title {
+203|    font-size: 3.5rem;
+204|    font-weight: bold;
+205|    color: white;
+206|    margin-bottom: 1rem;
+207|    animation: fade-in-up 0.8s ease;
+208|}
+209|
+210|.hero-subtitle {
+211|    font-size: 1.5rem;
+212|    color: rgba(255, 255, 255, 0.9);
+213|    margin-bottom: 2rem;
+214|    animation: fade-in-up 0.8s ease 0.2s backwards;
+215|}
+216|
+217|@keyframes fade-in-up {
+218|    from {
+219|        opacity: 0;
+220|        transform: translateY(30px);
+221|    }
+222|    to {
+223|        opacity: 1;
+224|        transform: translateY(0);
+225|    }
+226|}
+227|
+228|/* ===== BUTTONS ===== */
+229|.btn-primary {
+230|    background: white;
+231|    color: var(--primary-color);
+232|    padding: 1rem 2.5rem;
+233|    border: none;
+234|    border-radius: 50px;
+235|    font-size: 1.1rem;
+236|    font-weight: 600;
+237|    cursor: pointer;
+238|    transition: all 0.3s ease;
+239|    display: inline-flex;
+240|    align-items: center;
+241|    gap: 0.5rem;
+242|    box-shadow: var(--shadow-lg);
+243|}
+244|
+245|.btn-primary:hover {
+246|    transform: translateY(-3px);
+247|    box-shadow: var(--shadow-xl);
+248|}
+249|
+250|.btn-secondary {
+251|    background: var(--border-color);
+252|    color: var(--text-primary);
+253|    padding: 0.75rem 1.5rem;
+254|    border: none;
+255|    border-radius: 50px;
+256|    font-size: 1rem;
+257|    font-weight: 600;
+258|    cursor: pointer;
+259|    transition: all 0.3s ease;
+260|    display: inline-flex;
+261|    align-items: center;
+262|    gap: 0.5rem;
+263|}
+264|
+265|.btn-secondary:hover {
+266|    background: var(--primary-color);
+267|    color: white;
+268|    transform: translateY(-2px);
+269|}
+270|
+271|/* ===== CATEGORIES ===== */
+272|.categories {
+273|    padding: 2rem 0;
+274|    background: var(--surface-color);
+275|}
+276|
+277|.category-pills {
+278|    display: flex;
+279|    gap: 1rem;
+280|    flex-wrap: wrap;
+281|    justify-content: center;
+282|}
+283|
+284|.category-pill {
+285|    background: var(--bg-color);
+286|    border: 2px solid var(--border-color);
+287|    padding: 0.75rem 1.5rem;
+288|    border-radius: 50px;
+289|    font-size: 1rem;
+290|    font-weight: 600;
+291|    cursor: pointer;
+292|    transition: all 0.3s ease;
+293|    display: flex;
+294|    align-items: center;
+295|    gap: 0.5rem;
+296|    color: var(--text-primary);
+297|}
+298|
+299|.category-pill:hover {
+300|    border-color: var(--primary-color);
+301|    background: var(--primary-color);
+302|    color: white;
+303|    transform: translateY(-2px);
+304|}
+305|
+306|.category-pill.active {
+307|    background: var(--gradient-primary);
+308|    border-color: transparent;
+309|    color: white;
+310|}
+311|
+312|/* ===== FILTER SECTION ===== */
+313|.filter-section {
+314|    padding: 2rem 0;
+315|    background: var(--bg-color);
+316|}
+317|
+318|.filter-controls {
+319|    display: flex;
+320|    gap: 2rem;
+321|    flex-wrap: wrap;
+322|    justify-content: center;
+323|    align-items: center;
+324|}
+325|
+326|.filter-group {
+327|    display: flex;
+328|    align-items: center;
+329|    gap: 1rem;
+330|    background: var(--surface-color);
+331|    padding: 1rem 1.5rem;
+332|    border-radius: 12px;
+333|    box-shadow: var(--shadow-sm);
+334|}
+335|
+336|.filter-group label {
+337|    display: flex;
+338|    align-items: center;
+339|    gap: 0.5rem;
+340|    font-weight: 600;
+341|    color: var(--text-primary);
+342|}
+343|
+344|.price-badge {
+345|    background: var(--gradient-primary);
+346|    color: white;
+347|    padding: 0.25rem 0.75rem;
+348|    border-radius: 20px;
+349|    font-weight: bold;
+350|}
+351|
+352|input[type="range"] {
+353|    width: 200px;
+354|    height: 6px;
+355|    border-radius: 5px;
+356|    background: var(--border-color);
+357|    outline: none;
+358|    -webkit-appearance: none;
+359|}
+360|
+361|input[type="range"]::-webkit-slider-thumb {
+362|    -webkit-appearance: none;
+363|    appearance: none;
+364|    width: 20px;
+365|    height: 20px;
+366|    border-radius: 50%;
+367|    background: var(--primary-color);
+368|    cursor: pointer;
+369|    transition: all 0.3s ease;
+370|}
+371|
+372|input[type="range"]::-webkit-slider-thumb:hover {
+373|    transform: scale(1.2);
+374|    box-shadow: 0 0 0 8px rgba(99, 102, 241, 0.2);
+375|}
+376|
+377|select {
+378|    padding: 0.5rem 1rem;
+379|    border: 2px solid var(--border-color);
+380|    border-radius: 8px;
+381|    background: var(--bg-color);
+382|    color: var(--text-primary);
+383|    font-size: 1rem;
+384|    cursor: pointer;
+385|    transition: all 0.3s ease;
+386|}
+387|
+388|select:focus {
+389|    outline: none;
+390|    border-color: var(--primary-color);
+391|}
+392|
+393|/* ===== PRODUCTS SECTION ===== */
+394|.products-section {
+395|    padding: 3rem 0;
+396|    min-height: 500px;
+397|}
+398|
+399|.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 2rem;
+    align-items: stretch;
+}
+
+
+
